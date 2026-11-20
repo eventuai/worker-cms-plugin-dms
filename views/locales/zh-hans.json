@@ -1,0 +1,22 @@
+{
+  "plugins": {
+    "dms": {
+      "nav": {
+        "documents": "文档"
+      }
+    }
+  },
+  "dms": {
+    "search": {
+      "label": "搜索文档",
+      "submit": "搜索"
+    },
+    "empty": {
+      "search": "未找到符合搜索条件的文档。",
+      "records": "尚未登记任何文档。"
+    },
+    "pagination": {
+      "label": "文档分页"
+    }
+  }
+}

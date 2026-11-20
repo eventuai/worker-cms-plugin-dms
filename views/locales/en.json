@@ -1,0 +1,22 @@
+{
+  "plugins": {
+    "dms": {
+      "nav": {
+        "documents": "Documents"
+      }
+    }
+  },
+  "dms": {
+    "search": {
+      "label": "Search documents",
+      "submit": "Search"
+    },
+    "empty": {
+      "search": "No documents match this search.",
+      "records": "No documents have been registered."
+    },
+    "pagination": {
+      "label": "Document pages"
+    }
+  }
+}

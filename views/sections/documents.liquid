@@ -1,0 +1,47 @@
+<div class="space-y-4">
+  <h1 class="text-2xl font-bold text-gray-900">{{ "plugins.dms.nav.documents" | t }}</h1>
+
+  <form method="get" action="/admin/plugins/dms/documents" class="flex flex-wrap items-end gap-2">
+    <label class="block text-sm font-medium text-gray-700">
+      {{ "dms.search.label" | t }}
+      <input type="search" name="q" value="{{ query }}" maxlength="200"
+             class="block h-10 w-full rounded-lg border border-gray-300 px-3 text-sm">
+    </label>
+    <button type="submit" class="h-10 rounded-lg border border-gray-300 bg-white px-4 text-sm font-semibold text-gray-700 hover:bg-gray-50">
+      {{ "dms.search.submit" | t }}
+    </button>
+  </form>
+
+  {% if documents.size > 0 %}
+    <ul class="divide-y divide-gray-200 rounded-lg border border-gray-200 bg-white">
+      {% for document in documents %}
+        <li class="px-4 py-3">
+          <div class="font-medium text-gray-900">{{ document.name }}</div>
+          <div class="break-all text-sm text-gray-500">{{ document.uuid }}</div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% elsif query != blank %}
+    <p class="text-sm text-gray-500">{{ "dms.empty.search" | t }}</p>
+  {% else %}
+    <p class="text-sm text-gray-500">{{ "dms.empty.records" | t }}</p>
+  {% endif %}
+
+  {% if pagination %}
+    <nav aria-label="{{ 'dms.pagination.label' | t }}" class="flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-4">
+      {% if pagination.previousHref != blank %}
+        <a href="{{ pagination.previousHref }}" rel="prev"
+           class="inline-flex h-9 items-center rounded-lg border border-gray-300 bg-white px-3 text-xs font-semibold text-gray-700 hover:bg-gray-50">{{ "common.previous" | t }}</a>
+      {% else %}
+        <span class="inline-flex h-9 items-center rounded-lg border border-gray-200 bg-gray-50 px-3 text-xs font-semibold text-gray-400">{{ "common.previous" | t }}</span>
+      {% endif %}
+      <span class="text-xs font-medium text-gray-500">{{ pagination.page }} / {{ pagination.pageCount }}</span>
+      {% if pagination.nextHref != blank %}
+        <a href="{{ pagination.nextHref }}" rel="next"
+           class="inline-flex h-9 items-center rounded-lg border border-gray-300 bg-white px-3 text-xs font-semibold text-gray-700 hover:bg-gray-50">{{ "common.next" | t }}</a>
+      {% else %}
+        <span class="inline-flex h-9 items-center rounded-lg border border-gray-200 bg-gray-50 px-3 text-xs font-semibold text-gray-400">{{ "common.next" | t }}</span>
+      {% endif %}
+    </nav>
+  {% endif %}
+</div>

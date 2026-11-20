@@ -1,0 +1,20 @@
+{
+  "id": "dms",
+  "name": "Documents",
+  "version": "0.1.0",
+  "trustLevel": "trusted-ui",
+  "autoTenant": true,
+  "i18n": true,
+  "nav": [
+    { "label": "Documents", "href": "documents", "permissions": ["dms:browse"] }
+  ],
+  "permissions": [
+    { "value": "dms:browse", "label": "Documents: browse records" },
+    { "value": "dms:register", "label": "Documents: register or upload documents" },
+    { "value": "dms:manage-repository", "label": "Documents: manage the repository connection" }
+  ],
+  "contentTypes": {
+    "blueprint": { "dms_document": [] },
+    "publishLect": { "dms_document": { "keep": [] } }
+  }
+}

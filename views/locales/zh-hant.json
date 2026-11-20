@@ -1,0 +1,22 @@
+{
+  "plugins": {
+    "dms": {
+      "nav": {
+        "documents": "文件"
+      }
+    }
+  },
+  "dms": {
+    "search": {
+      "label": "搜尋文件",
+      "submit": "搜尋"
+    },
+    "empty": {
+      "search": "找不到符合搜尋條件的文件。",
+      "records": "尚未登記任何文件。"
+    },
+    "pagination": {
+      "label": "文件分頁"
+    }
+  }
+}
