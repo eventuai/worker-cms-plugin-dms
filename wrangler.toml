@@ -13,7 +13,7 @@ binding = "CF_VERSION_METADATA"
 [[kv_namespaces]]
 binding = "TENANTS"
 # Local placeholder. Replace with a dedicated namespace before deployment.
-id = "00000000000000000000000000000000"
+id = "5bec16ec931f4a3c82dd940245bc104d"
 
 [observability]
 enabled = true
