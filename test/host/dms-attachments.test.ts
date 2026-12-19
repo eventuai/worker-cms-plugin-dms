@@ -80,7 +80,7 @@ it('creates a document, lists its UUID through the DMS admin proxy, and round-tr
     expect(await template.json()).toMatchObject({ order: ['main'] });
 
     const search = await request('/admin/api/pages/dms_document?q=Shared');
-    expect(await search.json()).toEqual([{ id, page: id, name: 'Shared fixture', slug: 'shared-fixture', label: '/shared-fixture' }]);
+    expect(await search.json()).toEqual([{ id, name: 'Shared fixture', slug: 'shared-fixture', label: '/shared-fixture' }]);
 
     async function createConsumer(slug: string) {
       expect((await request('/admin/pages', {
