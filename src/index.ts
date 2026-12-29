@@ -117,3 +117,5 @@ async function listDocuments(url: URL, cms: CmsClient): Promise<Response> {
     });
   }
 }
+
+export { CmsReplay } from '@lionrockjs/worker-cms-plugin';

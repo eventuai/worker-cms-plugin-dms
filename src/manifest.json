@@ -2,6 +2,8 @@
   "id": "dms",
   "name": "Documents",
   "version": "0.1.0",
+  "protocolVersion": 1,
+  "protocolDraft": 1,
   "trustLevel": "trusted-ui",
   "autoTenant": true,
   "i18n": true,

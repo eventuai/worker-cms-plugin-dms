@@ -1,5 +1,6 @@
+import { verifyRequest } from '@lionrockjs/worker-cms-plugin';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import worker from '../src/index';
+import worker from './signed-worker';
 
 const tenantA = 'https://a.cms.example.com';
 const tenantB = 'https://b.cms.example.com';
@@ -12,6 +13,7 @@ const assets = import.meta.glob<string>('../views/**/*', { query: '?raw', import
 function makeEnv(entries: Array<[string, string]> = [[tenantA, secretA], [tenantB, secretB]]) {
   const rows = new Map(entries.map(([tenant, secret]) => [`tenant:${tenant}`, JSON.stringify({ secret })]));
   return {
+    TENANT_ENROLL_ORIGINS: tenantA,
     TENANTS: {
       async list({ prefix = '' } = {}) {
         return { keys: [...rows.keys()].filter((key) => key.startsWith(prefix ?? '')).map((name) => ({ name })), list_complete: true };
@@ -105,7 +107,8 @@ describe('DMS Worker', () => {
         page_type: 'dms_document', q: 'Case & notes', limit: '25', offset: '25', fields: 'uuid,name',
       });
       expect(new Headers(init.headers).get('x-plugin-id')).toBe('dms');
-      expect(new Headers(init.headers).get('x-plugin-secret')).toBe(cmsUrl.origin === tenantA ? secretA : secretB);
+      expect(new Headers(init.headers).get('x-plugin-secret')).toBeNull();
+      expect(await verifyRequest(new Request(input, init), cmsUrl.origin === tenantA ? secretA : secretB, 'plugin-to-host', 'dms', {})).toBe(true);
       return Response.json({
         pages: [{ name: 'Case & notes', uuid: `uuid:${cmsUrl.hostname}`, lect: { private: 'fixture' } }],
         total: 80,
